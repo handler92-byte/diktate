@@ -1,0 +1,36 @@
+[project]
+name = "diktate"
+version = "0.1.0"
+description = "Self-hosted push-to-talk dictation for Windows, English and Hebrew"
+requires-python = ">=3.12"
+dependencies = [
+    "sounddevice>=0.5",
+    "numpy>=2.0",
+    "pynput>=1.8",
+    "pywin32>=310",
+    "websockets>=15",
+    "httpx>=0.28",
+    "pystray>=0.19",
+    "pillow>=11",
+    "rapidfuzz>=3.13",
+    "anthropic>=0.60",
+    # TLS trust from the Windows certificate store: content filters and corporate proxies
+    # that re-sign HTTPS use a root that certifi does not have.
+    "truststore>=0.10",
+]
+
+[project.optional-dependencies]
+local = ["faster-whisper>=1.1", "pysilero-vad>=2.0"]
+eval = ["jiwer>=3.0"]
+
+[project.scripts]
+diktate = "diktate.app:main"
+
+[tool.setuptools.packages.find]
+# eval/ and tests/ sit beside the package; without this, setuptools' flat-layout
+# auto-discovery sees two top-level directories and refuses to build.
+include = ["diktate*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,5 +1,7 @@
 # Diktate
 
+**Download:** [diktate (zip of the latest code)](https://github.com/handler92-byte/diktate/archive/refs/heads/main.zip) · Windows 10/11 · Python 3.12+
+
 Push-to-talk dictation for Windows. Hold **Ctrl+Shift**, speak, release — the text appears
 in whatever window has focus. English and Hebrew, including both in the same sentence.
 

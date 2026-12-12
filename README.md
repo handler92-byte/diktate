@@ -368,6 +368,14 @@ API keys and types nothing into your windows.
 
 ---
 
+## Author
+
+Made by Menachem Handler. More of what I build with Claude, including my organization drawn
+as a subway map, is on my Claude Explore profile:
+[claude.ai/u/menachemhandler](https://claude.ai/u/menachemhandler).
+
+---
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). Diktate is an independent project and is not affiliated with

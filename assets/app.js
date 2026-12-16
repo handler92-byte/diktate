@@ -151,3 +151,30 @@
       .then(function () { btn.disabled = false; });
   });
 })();
+
+// Demo video: plays (muted) when half of it is on screen, pauses when it leaves.
+// Visitors who asked for reduced motion get the poster and the play button only.
+(function () {
+  var v = document.getElementById("demo-video");
+  if (!v) return;
+  // Phones get the portrait cut (same story, bigger text).
+  if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches) {
+    v.poster = "../assets/demo-mobile.jpg";
+    v.src = "../assets/demo-mobile.mp4";
+    if (v.parentNode) v.parentNode.classList.add("portrait");
+  }
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var started = false;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        if (!started) { started = true; v.preload = "auto"; }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.5 }).observe(v);
+})();

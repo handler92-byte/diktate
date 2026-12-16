@@ -32,9 +32,15 @@ CASES = [
      ["שישי", "WhatsApp"], ["חמישי", "אממ"]),
     ("ומה לגבי, אממ. מה לגבי כמה עולה אופניים חשמליות? לא, לא חשמליות בעצם, כמה עולה אופניים רגילות?",
      ["רגילות"], ["חשמליות", "אממ", "בעצם"]),
+    # A corrected question asked again in full: only the full version stays.
+    ("האם יש, אממ, האם יש, אממ, משחק בכדורסל? אה, לא כדורסל, כדורגל בעצם. "
+     "האם יש משחק של כדורגל היום בערב, ומי משחק?",
+     ["היום בערב", "ומי משחק"], ["כדורסל", "אממ"]),
     # Must NOT over-edit: a legitimate sentence should survive intact.
     ("Please send the updated figures before the end of the day.",
      ["figures", "end of the day"], []),
+    ("Is the meeting today? Is the meeting moved to Thursday?",
+     ["today", "Thursday"], []),
     ("אני לא יכול להגיע מחר, אבל אני יכול ביום ראשון.",
      ["לא יכול", "ראשון"], []),
 ]

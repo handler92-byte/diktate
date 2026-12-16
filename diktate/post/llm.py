@@ -54,6 +54,12 @@ Daniel"; "נפגשים ביום שני, לא רגע, ביום שלישי" -> "נ
 "sorry", "I mean", "no wait", "actually", "scratch that", "סליחה", "לא רגע", "רגע", \
 "בעצם", "כלומר", "התכוונתי", and a "לא" or "לא, לא" that cuts in right after the slip. \
 Without a cue nothing counts as a retraction: keep both versions.
+   - A restated sentence: after correcting themselves, the speaker says the whole \
+question or sentence again from the start, in full. Keep only the last, complete version, \
+and only when every word of the earlier version comes back in it (a corrected word counts \
+as its correction). "מתי הפגישה ביום שני? לא, לא שני, שלישי. מתי הפגישה של הצוות ביום \
+שלישי?" -> "מתי הפגישה של הצוות ביום שלישי?". If the earlier version says anything the \
+later one does not, keep both.
    The only things you may change:
    - Punctuation, sentence spacing, and capitalisation.
    - A clear misspelling of an entry in the known vocabulary listed below - within the \

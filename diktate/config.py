@@ -139,7 +139,8 @@ class AsrConfig:
 class PostConfig:
     strip_fillers: bool = True
     fillers_en: list[str] = field(default_factory=lambda: ["um", "uh", "erm"])
-    fillers_he: list[str] = field(default_factory=lambda: ["אהה", "אמם"])
+    # Soniox spells the Hebrew "umm" several ways; "אממ" is the one it uses most.
+    fillers_he: list[str] = field(default_factory=lambda: ["אהה", "אמם", "אממ", "אמ", "אה"])
     apply_aliases: bool = True
     min_alias_len: int = 4
 

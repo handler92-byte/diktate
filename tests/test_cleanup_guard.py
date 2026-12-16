@@ -30,8 +30,14 @@ print("=== what counts as loss ===")
 check("punctuation and case are free", llm.content_loss("so i think we should go", "So, I think we should go."), (0, 6))
 check("fillers are free", llm.content_loss("um so uh we should go", "So we should go."), (0, 4))
 check("Hebrew fillers are free", llm.content_loss("אה אני חושב אמ שכן", "אני חושב שכן."), (0, 3))
-check("a stutter costs one word", llm.content_loss("send the the report", "Send the report.")[0], 1)
-check("a retracted slip costs its words", llm.content_loss("send it Tuesday sorry Wednesday", "Send it Wednesday.")[0], 2)
+check("a stutter is free (the word is still there)", llm.content_loss("send the the report", "Send the report.")[0], 0)
+check("a retracted slip costs the slip, not the cue", llm.content_loss("send it Tuesday sorry Wednesday", "Send it Wednesday.")[0], 1)
+check("a restarted phrase is free", llm.content_loss("ומה לגבי ומה לגבי המחיר", "ומה לגבי המחיר?")[0], 0)
+check("a retracted Hebrew question costs only what vanished", llm.content_loss(
+    "ומה לגבי, אממ. מה לגבי כמה עולה אופניים חשמליות? לא, לא חשמליות בעצם, כמה עולה אופניים רגילות?",
+    "מה לגבי כמה עולה אופניים רגילות?")[0], 3)
+check("a dropped negation still counts", llm.content_loss(
+    "I can not come tomorrow", "I can come tomorrow.")[0], 1)
 check("rewording that keeps the count is not loss", llm.content_loss("the comittee met", "The committee met.")[0], 0)
 check("a dropped clause is", llm.content_loss(
     "they are being reviewed and I would not necessarily create a new case for them yet",
@@ -48,6 +54,34 @@ check("more than an eighth does not", llm.loses_too_much(long_in, " ".join(f"wor
 medium = " ".join(f"word{i}" for i in range(30))
 check("six words is always allowed", llm.loses_too_much(medium, " ".join(f"word{i}" for i in range(24)))[0], False)
 check("seven from thirty is not", llm.loses_too_much(medium, " ".join(f"word{i}" for i in range(23)))[0], True)
+
+check("a retracted Hebrew question passes", llm.loses_too_much(
+    "ומה לגבי, אממ. מה לגבי כמה עולה אופניים חשמליות? לא, לא חשמליות בעצם, כמה עולה אופניים רגילות?",
+    "מה לגבי כמה עולה אופניים רגילות?")[0], False)
+check("a real fifteen-word loss is still rejected", llm.loses_too_much(
+    "I need the report by Friday because the client meeting moved and we have to prepare slides "
+    "for the board review",
+    "I need the report by Friday.")[0], True)
+
+print("\n=== fillers are removed before the cleanup pass (post/pipeline.py) ===")
+from diktate.config import InjectConfig, PostConfig  # noqa: E402
+from diktate.post import pipeline  # noqa: E402
+
+inject_plain = InjectConfig()
+inject_plain.rtl_mark = False
+
+
+def tidy(s):
+    return pipeline.run(s, None, PostConfig(), inject_plain).text
+
+
+check("English fillers", tidy("Um, send it, uh, today."), "Send it, today.")
+check("Hebrew fillers", tidy("אממ, אני מגיעה ביום שישי."), "אני מגיעה ביום שישי.")
+check("a filler before a full stop", tidy("ומה לגבי, אממ. מה לגבי המחיר?"), "ומה לגבי. מה לגבי המחיר?")
+check("words that only start like a filler stay", tidy("send the umbrella"), "Send the umbrella")
+check("Hebrew words that contain a filler stay", tidy("האמת שאמא אמרה"), "האמת שאמא אמרה")
+check("a negation is never touched", tidy("אני לא יכול להגיע מחר, אבל אני יכול ביום ראשון."),
+      "אני לא יכול להגיע מחר, אבל אני יכול ביום ראשון.")
 
 print("\n=== format() refuses an over-eager result ===")
 

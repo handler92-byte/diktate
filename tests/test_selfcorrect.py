@@ -27,9 +27,16 @@ CASES = [
      ["sixty"], ["fifty"]),
     ("so um i think we should um deploy it tomorrow",
      ["deploy", "tomorrow"], ["um"]),
+    # Hebrew cues, a false start, and a whole retracted question.
+    ("אממ, אני מגיעה ביום חמישי, לא רגע, ביום שישי, ואשלח תמונות ב-WhatsApp.",
+     ["שישי", "WhatsApp"], ["חמישי", "אממ"]),
+    ("ומה לגבי, אממ. מה לגבי כמה עולה אופניים חשמליות? לא, לא חשמליות בעצם, כמה עולה אופניים רגילות?",
+     ["רגילות"], ["חשמליות", "אממ", "בעצם"]),
     # Must NOT over-edit: a legitimate sentence should survive intact.
     ("Please send the updated figures before the end of the day.",
      ["figures", "end of the day"], []),
+    ("אני לא יכול להגיע מחר, אבל אני יכול ביום ראשון.",
+     ["לא יכול", "ראשון"], []),
 ]
 
 cfg, _ = cfgmod.load()

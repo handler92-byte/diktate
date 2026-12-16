@@ -57,6 +57,11 @@ def _strip_fillers(text: str, fillers: list[str]) -> tuple[str, int]:
         pattern = re.compile(rf"(?<!\w){re.escape(filler)}(?!\w)[,]?\s*", re.IGNORECASE)
         text, n = pattern.subn("", text)
         removed += n
+    if removed:
+        # A filler that stood between a comma and a full stop ("לגבי, אממ. מה") leaves the
+        # two punctuation marks side by side; keep only the second.
+        text = re.sub(r"\s+([,.;?!])", r"\1", text)
+        text = re.sub(r",(?=[,.;?!])", "", text)
     return text, removed
 
 

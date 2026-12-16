@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diktate | האנגלית נשארת באנגלית</title>
+<meta name="description" content="מחזיקים שני מקשים, מדברים, והטקסט מופיע בכל תוכנה במחשב, עם ה-⁠invoice וה-⁠deadline במקום.">
+<meta property="og:title" content="Diktate | האנגלית נשארת באנגלית">
+<meta property="og:description" content="מחזיקים שני מקשים, מדברים, והטקסט מופיע בכל תוכנה במחשב, עם ה-⁠invoice וה-⁠deadline במקום.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="../assets/icon-b.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-version="a">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="Diktate">
+      <img src="../assets/icon-b.svg" alt="" width="34" height="34">
+      <span class="wordmark">Diktate<i>.</i></span>
+    </a>
+    <a class="btn btn-sm" href="#join">לרשימת ההמתנה</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="tagline">מדברים. וזה נכתב.</p>
+      <h1>האנגלית נשארת באנגלית.</h1>
+      <p class="lead">מחזיקים שני מקשים, מדברים, והטקסט מופיע בכל תוכנה במחשב, עם ה-⁠invoice וה-⁠deadline במקום.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#join">להצטרף לרשימת ההמתנה</a>
+        <span class="price-hint">14.50 ₪ לחודש בשנה הראשונה לנרשמים</span>
+      </div>
+      <p class="fine">ל-Windows 10 ו-11. מק וטלפון בהמשך.</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="win">
+        <div class="win-bar"><span></span><span></span><span></span><b>תשובה: חשבונית דצמבר</b></div>
+        <div class="win-fields"><div><span>אל</span>דניאל כהן</div><div><span>נושא</span>חשבונית דצמבר</div></div>
+        <div class="win-body"><span class="typed" id="typed"></span><span class="caret"></span></div>
+      </div>
+      <div class="pill" id="pill">
+        <div class="pill-keys"><span class="key k1">Ctrl</span><span class="key k2">Shift</span></div>
+        <div class="pill-live"><span class="dot"></span><span class="raw" id="raw">מחזיקים ומדברים</span></div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="mock-data">{"raw": "היי דניאל שלחתי לך את ה invoice של נובמבר סליחה של דצמבר אממ תעבור עליו לפני ה meeting ביום רביעי ותעדכן אותי ב WhatsApp אם צריך לשנות משהו", "clean": ["היי דניאל,", "<br>", "שלחתי לך את", "ה-<span class=\"en\">invoice<\/span>", "של דצמבר.", "תעבור עליו לפני", "ה-<span class=\"en\">meeting<\/span>", "ביום רביעי,", "ותעדכן אותי", "ב-<span class=\"en\">WhatsApp<\/span>", "אם צריך לשנות משהו."]}</script>
+</section>
+
+<section class="trial" id="try" aria-labelledby="try-h">
+  <div class="wrap narrow">
+    <h2 id="try-h">נסו בעצמכם, 20 שניות</h2>
+    <p class="section-lead">לוחצים על הכפתור ומדברים, עברית ואנגלית כמו שמדברים. במחשב אפשר גם להחזיק Ctrl+Shift.</p>
+    <div class="try-card" id="trial" data-state="idle">
+      <p class="try-suggest">למשל: "שלחתי את ה-presentation לדניאל, אממ, ביום שלישי, סליחה, רביעי, ונדבר ב-Zoom."</p>
+      <div class="try-row">
+        <button class="try-btn" id="try-btn" type="button" aria-describedby="try-status">
+          <span class="try-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"></circle><circle class="try-progress" cx="60" cy="60" r="54"></circle></svg></span>
+          <span class="try-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="try-label" id="try-label">לחצו ודברו</span>
+        </button>
+        <p class="try-status" id="try-status" role="status" aria-live="polite">מוכן כשאתם מוכנים.</p>
+      </div>
+      <div class="try-out">
+        <p class="try-k">מה Diktate שמע</p>
+        <p class="try-raw" id="try-raw" dir="auto"></p>
+        <p class="try-k">מה Diktate כתב</p>
+        <p class="try-clean" id="try-clean" dir="auto"></p>
+      </div>
+      <p class="try-fine">ההקלטה עוברת לשירות תמלול ולניקוי הטקסט ולא נשמרת אצלנו. לא מכתיבים כאן פרטים אישיים.</p>
+    </div>
+  </div>
+</section>
+
+<section class="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <h2 id="video-h" class="sr">סרטון הדגמה</h2>
+    <div class="video-box">
+      <!-- DEMO: replace this block with <video src="../assets/demo.mp4" poster="../assets/demo.jpg" controls playsinline preload="none"></video> -->
+      <div class="video-placeholder">
+        <span class="play" aria-hidden="true"></span>
+        <p><b>הדגמה של 40 שניות</b>מייל אחד, עברית ואנגלית, בלי להקליד אות.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <ol class="steps">
+      <li><div class="step-art"><span class="key">Ctrl</span><span class="key">Shift</span></div><h3>מחזיקים</h3><p>שני מקשים, בכל חלון שבו אפשר להקליד.</p></li>
+      <li><div class="step-art"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div><h3>מדברים</h3><p>כמו שמדברים עם אדם, בעברית, באנגלית או בשתיהן.</p></li>
+      <li><div class="step-art"><span class="lines"><i></i><i></i><i></i></span></div><h3>משחררים</h3><p>הטקסט מופיע איפה שהסמן עומד, תוך שנייה עד שלוש.</p></li>
+    </ol>
+    <p class="note">רוצים לדבר בלי להחזיק? לחיצה כפולה על Ctrl+Shift, ומדברים חופשי עד הלחיצה הבאה.</p>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="wrap">
+    <h2>האנגלית נשארת באנגלית</h2>
+    <p class="section-lead">הכתבה שמכירה רק עברית כותבת את המילים באנגלית בתעתיק. Diktate כותב אותן כמו שהן.</p>
+    <div class="compare">
+      <div class="cmp bad">
+        <span class="cmp-label">הכתבה בעברית בלבד</span>
+        <p>שלחתי את ה<u>אינבויס</u> לדניאל לפני ה<u>דדליין</u>, נדבר ב<u>מיטינג</u>.</p>
+      </div>
+      <div class="cmp good">
+        <span class="cmp-label">Diktate</span>
+        <p>שלחתי את ה-<span class="en">invoice</span> לדניאל לפני ה-<span class="en">deadline</span>, נדבר ב-<span class="en">meeting</span>.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>עברית ו-English באותו משפט</h3>
+        <p>שמות, מונחים ותוכנות באנגלית נכתבים באותיות לועזיות, בלי לבחור שפה מראש.</p>
+      </article>
+      <article class="card">
+        <h3>כותב את מה שהתכוונתם</h3>
+        <p>ה"אממ", החזרות והתיקונים תוך כדי דיבור יורדים. "ביום שלישי, סליחה, רביעי" נכתב "ביום רביעי".</p>
+      </article>
+      <article class="card">
+        <h3>לומד את המילים שלכם</h3>
+        <p>שם של לקוח יצא לא נכון? מתקנים עם Ctrl+Shift+Z, ואחרי פעמיים הוא נכתב נכון.</p>
+      </article>
+      <article class="card">
+        <h3>בכל תוכנה</h3>
+        <p>Outlook, Gmail, Word, WhatsApp Web וטפסים באתרים. הטקסט מופיע איפה שהסמן עומד.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="wrap privacy-in">
+    <h2>מה קורה עם מה שאומרים</h2>
+    <ul>
+      <li><b>הקול לא נשמר.</b> Diktate לא שומר הקלטות.</li>
+      <li><b>הטקסט נשמר רק אצלכם.</b> ההיסטוריה נשמרת במחשב שלכם, ואפשר למחוק אותה בכל רגע.</li>
+      <li><b>בדרך, הטקסט עובר עיבוד.</b> שירות תמלול הופך את הקול לטקסט, ושירות נוסף מנקה אותו.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="founder">
+  <div class="wrap narrow">
+    <blockquote>
+      <p>בניתי את Diktate לעצמי, כי כמעט כל מייל שאני כותב הוא עברית עם מונחים באנגלית, וכל כלי הכתבה שניסיתי הפך אותם לג'יבריש. אני משתמש בו כל יום. לפני שאני הופך אותו לתוכנה שכל אחד מתקין בלחיצה, אני רוצה לדעת כמה אנשים באמת צריכים אותו, ובשביל זה הרשימה הזאת.</p>
+      <footer>מנחם הנדלר, בנה את Diktate</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF: stays hidden until there are real quotes from waitlist calls. Never invented. -->
+<section class="proof" hidden>
+  <div class="wrap">
+    <h2>מה אומרים מי שניסו</h2>
+    <div class="quotes">
+      <figure class="quote"><blockquote>[ציטוט אמיתי משיחה]</blockquote><figcaption>[שם, תפקיד]</figcaption></figure>
+      <figure class="quote"><blockquote>[ציטוט אמיתי משיחה]</blockquote><figcaption>[שם, תפקיד]</figcaption></figure>
+      <figure class="quote"><blockquote>[ציטוט אמיתי משיחה]</blockquote><figcaption>[שם, תפקיד]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="price" aria-labelledby="price-h">
+  <div class="wrap narrow">
+    <div class="price-card">
+      <h2 id="price-h">מחיר</h2>
+      <p class="price-big"><span class="num">14.50 ₪</span> לחודש</p>
+      <p class="price-sub">בשנה הראשונה, לנרשמים לרשימה. אחר כך 29 ₪ לחודש.</p>
+      <ul class="price-list">
+        <li>עברית ואנגלית באותו משפט</li>
+        <li>ניקוי של "אממ" ותיקונים</li>
+        <li>מילון אישי שלומד מכם</li>
+        <li>בכל תוכנה ב-Windows</li>
+        <li>התקנה בלחיצה אחת</li>
+      </ul>
+      <a class="btn btn-wide" href="#join">להצטרף לרשימה</a>
+      <p class="fine">אין תשלום עכשיו. ההרשמה לרשימה בחינם.</p>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap narrow">
+    <h2>הצטרפות לרשימת ההמתנה</h2>
+    <p class="section-lead">דקה אחת. מי שברשימה שומע ראשון ומקבל 50% הנחה בשנה הראשונה.</p>
+    <form id="waitlist" novalidate>
+      <div class="row">
+        <label>שם<input name="name" required autocomplete="name"></label>
+        <label>אימייל<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      </div>
+      <label>טלפון <span class="opt">(לא חובה, לשיחה קצרה של 10 דקות)</span><input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
+
+      <fieldset><legend>מה אתם כותבים הכי הרבה?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="writes" value="מיילים"><span>מיילים</span></label>
+          <label class="chip"><input type="checkbox" name="writes" value="וואטסאפ"><span>וואטסאפ</span></label>
+          <label class="chip"><input type="checkbox" name="writes" value="מסמכים"><span>מסמכים</span></label>
+          <label class="chip"><input type="checkbox" name="writes" value="אחר"><span>אחר</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>במה אתם מכתיבים היום?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="uses" value="כלום"><span>לא מכתיב/ה</span></label>
+          <label class="chip"><input type="radio" name="uses" value="גוגל או ווינדוס"><span>הכתבה של גוגל או ווינדוס</span></label>
+          <label class="chip"><input type="radio" name="uses" value="Soniox"><span>Soniox</span></label>
+          <label class="chip"><input type="radio" name="uses" value="קול סופר"><span>קול סופר</span></label>
+          <label class="chip"><input type="radio" name="uses" value="אחר"><span>אחר</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>איזה מחשב יש לכם?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="device" value="Windows"><span>ווינדוס</span></label>
+          <label class="chip"><input type="radio" name="device" value="Mac"><span>מק</span></label>
+          <label class="chip"><input type="radio" name="device" value="טלפון בלבד"><span>רק טלפון</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pay"><legend>הייתם משלמים 29 ₪ לחודש על Diktate?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="pay" value="כן"><span>כן</span></label>
+          <label class="chip"><input type="radio" name="pay" value="אולי"><span>אולי</span></label>
+          <label class="chip"><input type="radio" name="pay" value="לא"><span>לא</span></label>
+        </div>
+      </fieldset>
+
+      <label class="consent"><input type="checkbox" name="consent" value="כן"><span>אני מסכים/ה שיפנו אליי בנוגע ל-Diktate. הפרטים לא מועברים לאף אחד, ואפשר לבקש למחוק אותם בכל עת.</span></label>
+
+      <input type="hidden" name="version" value="a">
+      <input type="hidden" name="src" value="">
+      <button class="btn btn-wide" type="submit">להצטרף לרשימה</button>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap narrow">
+    <h2>שאלות</h2>
+    <details><summary>זה עובד גם במק או בטלפון?</summary>
+      <p>עדיין לא. כרגע רק במחשב עם Windows 10 או 11. מק וטלפון יבואו אחר כך, אם יהיה ביקוש.</p></details>
+    <details><summary>מתי זה יהיה מוכן?</summary>
+      <p>הגרסה שמתקינים בלחיצה תיבנה אם מספיק אנשים יצטרפו לרשימה. מי שברשימה ישמע ראשון, עם תאריך.</p></details>
+    <details><summary>זה עובד עם המייל והתוכנות שלי?</summary>
+      <p>כן, בכל מקום שאפשר להקליד בו. יש שני חריגים: חלון שרץ כמנהל מערכת, ומשחקים במסך מלא.</p></details>
+    <details><summary>מה קורה עם מה שאני אומר?</summary>
+      <p>Diktate לא שומר הקלטות. הקול עובר לשירות תמלול, הטקסט עובר ניקוי בשירות נוסף, וההיסטוריה נשמרת רק במחשב שלכם. ולא מכתיבים סיסמאות.</p></details>
+    <details><summary>במה זה שונה מהכלים החינמיים?</summary>
+      <p>ההכתבה של Windows לא תומכת בעברית בכלל, וכלים רבים מתקשים כשמילה באנגלית נכנסת למשפט בעברית. Diktate כותב את שתי השפות באותו משפט, מוריד את ה"אממ" ואת התיקונים, ולומד את השמות שלכם.</p></details>
+    <details><summary>צריך לשלם עכשיו?</summary>
+      <p>לא. ההרשמה לרשימה בחינם. מי שברשימה יקבל 50% הנחה בשנה הראשונה, כלומר 14.50 ₪ לחודש, כשהגרסה תצא.</p></details>
+    <details><summary>זה קוד פתוח?</summary>
+      <p>כן, ברישיון MIT. מי שמסתדר עם Python ומפתחות API יכול להתקין את הגרסה הנוכחית כבר היום מ-GitHub.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wordmark small">Diktate<i>.</i></span>
+    <span>מדברים. וזה נכתב.</span>
+    <a href="https://github.com/handler92-byte/diktate" rel="noopener">קוד פתוח ב-GitHub</a>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/trial.js"></script>
+</body>
+</html>
